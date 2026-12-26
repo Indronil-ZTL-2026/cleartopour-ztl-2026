@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## ClearToPour architecture
+
+- Keep domain scoring and evidence checks in `src/lib/domain.ts`, shared by server actions and tests, so scores are deterministic.
+- Demo identity is a server-generated opaque HTTP-only cookie verified against its hash; all Cloud record reads/writes require that session scope. Roles are deliberately switchable demo roles, never production authentication.
+- Keep model calls server-only through Lovable AI Gateway; human clearance must remain a separately permission-checked action.

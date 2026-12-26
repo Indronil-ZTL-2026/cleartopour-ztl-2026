@@ -10,33 +10,322 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as AuditRouteImport } from './routes/audit'
+import { Route as DataRouteImport } from './routes/data'
+import { Route as DemoAdminRouteImport } from './routes/demo-admin'
+import { Route as DemoUserRouteImport } from './routes/demo-user'
+import { Route as DocsRouteImport } from './routes/docs'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as LaunchRouteImport } from './routes/launch'
+import { Route as PitchdeckRouteImport } from './routes/pitchdeck'
+import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAskRouteImport } from './routes/app.ask'
+import { Route as AppCrewRouteImport } from './routes/app.crew'
+import { Route as AppDeadlinesRouteImport } from './routes/app.deadlines'
+import { Route as AppNoteReaderRouteImport } from './routes/app.note-reader'
+import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsPromptRouteImport } from './routes/docs.prompt'
+import { Route as AppInspectionsIN307RouteImport } from './routes/app.inspections.IN-307'
+import { Route as AppMilestonesIdRouteImport } from './routes/app.milestones.$id'
+import { Route as AppPermitsPT205RouteImport } from './routes/app.permits.PT-205'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataRoute = DataRouteImport.update({
+  id: '/data',
+  path: '/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoAdminRoute = DemoAdminRouteImport.update({
+  id: '/demo-admin',
+  path: '/demo-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoUserRoute = DemoUserRouteImport.update({
+  id: '/demo-user',
+  path: '/demo-user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaunchRoute = LaunchRouteImport.update({
+  id: '/launch',
+  path: '/launch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PitchdeckRoute = PitchdeckRouteImport.update({
+  id: '/pitchdeck',
+  path: '/pitchdeck',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresentationRoute = PresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAskRoute = AppAskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCrewRoute = AppCrewRouteImport.update({
+  id: '/crew',
+  path: '/crew',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDeadlinesRoute = AppDeadlinesRouteImport.update({
+  id: '/deadlines',
+  path: '/deadlines',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNoteReaderRoute = AppNoteReaderRouteImport.update({
+  id: '/note-reader',
+  path: '/note-reader',
+  getParentRoute: () => AppRoute,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsPromptRoute = DocsPromptRouteImport.update({
+  id: '/prompt',
+  path: '/prompt',
+  getParentRoute: () => DocsRoute,
+} as any)
+const AppInspectionsIN307Route = AppInspectionsIN307RouteImport.update({
+  id: '/inspections/IN-307',
+  path: '/inspections/IN-307',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMilestonesIdRoute = AppMilestonesIdRouteImport.update({
+  id: '/milestones/$id',
+  path: '/milestones/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPermitsPT205Route = AppPermitsPT205RouteImport.update({
+  id: '/permits/PT-205',
+  path: '/permits/PT-205',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/app': typeof AppRouteWithChildren
+  '/architecture': typeof ArchitectureRoute
+  '/audit': typeof AuditRoute
+  '/data': typeof DataRoute
+  '/demo-admin': typeof DemoAdminRoute
+  '/demo-user': typeof DemoUserRoute
+  '/docs': typeof DocsRouteWithChildren
+  '/features': typeof FeaturesRoute
+  '/launch': typeof LaunchRoute
+  '/pitchdeck': typeof PitchdeckRoute
+  '/presentation': typeof PresentationRoute
+  '/security': typeof SecurityRoute
+  '/app/ask': typeof AppAskRoute
+  '/app/crew': typeof AppCrewRoute
+  '/app/deadlines': typeof AppDeadlinesRoute
+  '/app/note-reader': typeof AppNoteReaderRoute
+  '/docs/prompt': typeof DocsPromptRoute
+  '/app/': typeof AppIndexRoute
+  '/docs/': typeof DocsIndexRoute
+  '/app/inspections/IN-307': typeof AppInspectionsIN307Route
+  '/app/milestones/$id': typeof AppMilestonesIdRoute
+  '/app/permits/PT-205': typeof AppPermitsPT205Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/architecture': typeof ArchitectureRoute
+  '/audit': typeof AuditRoute
+  '/data': typeof DataRoute
+  '/demo-admin': typeof DemoAdminRoute
+  '/demo-user': typeof DemoUserRoute
+  '/features': typeof FeaturesRoute
+  '/launch': typeof LaunchRoute
+  '/pitchdeck': typeof PitchdeckRoute
+  '/presentation': typeof PresentationRoute
+  '/security': typeof SecurityRoute
+  '/app/ask': typeof AppAskRoute
+  '/app/crew': typeof AppCrewRoute
+  '/app/deadlines': typeof AppDeadlinesRoute
+  '/app/note-reader': typeof AppNoteReaderRoute
+  '/docs/prompt': typeof DocsPromptRoute
+  '/app': typeof AppIndexRoute
+  '/docs': typeof DocsIndexRoute
+  '/app/inspections/IN-307': typeof AppInspectionsIN307Route
+  '/app/milestones/$id': typeof AppMilestonesIdRoute
+  '/app/permits/PT-205': typeof AppPermitsPT205Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/app': typeof AppRouteWithChildren
+  '/architecture': typeof ArchitectureRoute
+  '/audit': typeof AuditRoute
+  '/data': typeof DataRoute
+  '/demo-admin': typeof DemoAdminRoute
+  '/demo-user': typeof DemoUserRoute
+  '/docs': typeof DocsRouteWithChildren
+  '/features': typeof FeaturesRoute
+  '/launch': typeof LaunchRoute
+  '/pitchdeck': typeof PitchdeckRoute
+  '/presentation': typeof PresentationRoute
+  '/security': typeof SecurityRoute
+  '/app/ask': typeof AppAskRoute
+  '/app/crew': typeof AppCrewRoute
+  '/app/deadlines': typeof AppDeadlinesRoute
+  '/app/note-reader': typeof AppNoteReaderRoute
+  '/docs/prompt': typeof DocsPromptRoute
+  '/app/': typeof AppIndexRoute
+  '/docs/': typeof DocsIndexRoute
+  '/app/inspections/IN-307': typeof AppInspectionsIN307Route
+  '/app/milestones/$id': typeof AppMilestonesIdRoute
+  '/app/permits/PT-205': typeof AppPermitsPT205Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/app'
+    | '/architecture'
+    | '/audit'
+    | '/data'
+    | '/demo-admin'
+    | '/demo-user'
+    | '/docs'
+    | '/features'
+    | '/launch'
+    | '/pitchdeck'
+    | '/presentation'
+    | '/security'
+    | '/app/ask'
+    | '/app/crew'
+    | '/app/deadlines'
+    | '/app/note-reader'
+    | '/docs/prompt'
+    | '/app/'
+    | '/docs/'
+    | '/app/inspections/IN-307'
+    | '/app/milestones/$id'
+    | '/app/permits/PT-205'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/architecture'
+    | '/audit'
+    | '/data'
+    | '/demo-admin'
+    | '/demo-user'
+    | '/features'
+    | '/launch'
+    | '/pitchdeck'
+    | '/presentation'
+    | '/security'
+    | '/app/ask'
+    | '/app/crew'
+    | '/app/deadlines'
+    | '/app/note-reader'
+    | '/docs/prompt'
+    | '/app'
+    | '/docs'
+    | '/app/inspections/IN-307'
+    | '/app/milestones/$id'
+    | '/app/permits/PT-205'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/app'
+    | '/architecture'
+    | '/audit'
+    | '/data'
+    | '/demo-admin'
+    | '/demo-user'
+    | '/docs'
+    | '/features'
+    | '/launch'
+    | '/pitchdeck'
+    | '/presentation'
+    | '/security'
+    | '/app/ask'
+    | '/app/crew'
+    | '/app/deadlines'
+    | '/app/note-reader'
+    | '/docs/prompt'
+    | '/app/'
+    | '/docs/'
+    | '/app/inspections/IN-307'
+    | '/app/milestones/$id'
+    | '/app/permits/PT-205'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AppRoute: typeof AppRouteWithChildren
+  ArchitectureRoute: typeof ArchitectureRoute
+  AuditRoute: typeof AuditRoute
+  DataRoute: typeof DataRoute
+  DemoAdminRoute: typeof DemoAdminRoute
+  DemoUserRoute: typeof DemoUserRoute
+  DocsRoute: typeof DocsRouteWithChildren
+  FeaturesRoute: typeof FeaturesRoute
+  LaunchRoute: typeof LaunchRoute
+  PitchdeckRoute: typeof PitchdeckRoute
+  PresentationRoute: typeof PresentationRoute
+  SecurityRoute: typeof SecurityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +337,221 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data': {
+      id: '/data'
+      path: '/data'
+      fullPath: '/data'
+      preLoaderRoute: typeof DataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo-admin': {
+      id: '/demo-admin'
+      path: '/demo-admin'
+      fullPath: '/demo-admin'
+      preLoaderRoute: typeof DemoAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo-user': {
+      id: '/demo-user'
+      path: '/demo-user'
+      fullPath: '/demo-user'
+      preLoaderRoute: typeof DemoUserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/launch': {
+      id: '/launch'
+      path: '/launch'
+      fullPath: '/launch'
+      preLoaderRoute: typeof LaunchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pitchdeck': {
+      id: '/pitchdeck'
+      path: '/pitchdeck'
+      fullPath: '/pitchdeck'
+      preLoaderRoute: typeof PitchdeckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presentation': {
+      id: '/presentation'
+      path: '/presentation'
+      fullPath: '/presentation'
+      preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ask': {
+      id: '/app/ask'
+      path: '/ask'
+      fullPath: '/app/ask'
+      preLoaderRoute: typeof AppAskRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/crew': {
+      id: '/app/crew'
+      path: '/crew'
+      fullPath: '/app/crew'
+      preLoaderRoute: typeof AppCrewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/deadlines': {
+      id: '/app/deadlines'
+      path: '/deadlines'
+      fullPath: '/app/deadlines'
+      preLoaderRoute: typeof AppDeadlinesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/note-reader': {
+      id: '/app/note-reader'
+      path: '/note-reader'
+      fullPath: '/app/note-reader'
+      preLoaderRoute: typeof AppNoteReaderRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/prompt': {
+      id: '/docs/prompt'
+      path: '/prompt'
+      fullPath: '/docs/prompt'
+      preLoaderRoute: typeof DocsPromptRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/app/inspections/IN-307': {
+      id: '/app/inspections/IN-307'
+      path: '/inspections/IN-307'
+      fullPath: '/app/inspections/IN-307'
+      preLoaderRoute: typeof AppInspectionsIN307RouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/milestones/$id': {
+      id: '/app/milestones/$id'
+      path: '/milestones/$id'
+      fullPath: '/app/milestones/$id'
+      preLoaderRoute: typeof AppMilestonesIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/permits/PT-205': {
+      id: '/app/permits/PT-205'
+      path: '/permits/PT-205'
+      fullPath: '/app/permits/PT-205'
+      preLoaderRoute: typeof AppPermitsPT205RouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAskRoute: typeof AppAskRoute
+  AppCrewRoute: typeof AppCrewRoute
+  AppDeadlinesRoute: typeof AppDeadlinesRoute
+  AppNoteReaderRoute: typeof AppNoteReaderRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppInspectionsIN307Route: typeof AppInspectionsIN307Route
+  AppMilestonesIdRoute: typeof AppMilestonesIdRoute
+  AppPermitsPT205Route: typeof AppPermitsPT205Route
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAskRoute: AppAskRoute,
+  AppCrewRoute: AppCrewRoute,
+  AppDeadlinesRoute: AppDeadlinesRoute,
+  AppNoteReaderRoute: AppNoteReaderRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppInspectionsIN307Route: AppInspectionsIN307Route,
+  AppMilestonesIdRoute: AppMilestonesIdRoute,
+  AppPermitsPT205Route: AppPermitsPT205Route,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface DocsRouteChildren {
+  DocsPromptRoute: typeof DocsPromptRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteChildren: DocsRouteChildren = {
+  DocsPromptRoute: DocsPromptRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AppRoute: AppRouteWithChildren,
+  ArchitectureRoute: ArchitectureRoute,
+  AuditRoute: AuditRoute,
+  DataRoute: DataRoute,
+  DemoAdminRoute: DemoAdminRoute,
+  DemoUserRoute: DemoUserRoute,
+  DocsRoute: DocsRouteWithChildren,
+  FeaturesRoute: FeaturesRoute,
+  LaunchRoute: LaunchRoute,
+  PitchdeckRoute: PitchdeckRoute,
+  PresentationRoute: PresentationRoute,
+  SecurityRoute: SecurityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
