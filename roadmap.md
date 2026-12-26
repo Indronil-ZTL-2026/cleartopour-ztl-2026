@@ -6,4 +6,6 @@
 - [x] Basic/deep security scans and dependency fixes
 - [x] All routes fit 390px; rule tests and isolation checks pass
 - [x] All eight feature claims exercised successfully; no console errors in feature checks
-- [ ] Publish and verify public URL
+- [x] Published URL returns 200; all routes opened logged out; published clearance and crew journey pass
+
+Known production limits are disclosed in the app: simulated city/OSHA/SMS, switched demo roles, legal/hosting confirmation and automatic overdue escalation.
